@@ -9,6 +9,7 @@ import {
   useIsInsideMobileNavigation,
 } from '@/components/shell/MobileNavigation'
 import { useMobileNavigationStore } from '@/components/shell/MobileNavigation'
+import { ThemeToggle } from '@/components/shell/ThemeToggle'
 import { BlueskyIcon } from './icons/BlueskyIcon'
 import { GithubIcon } from './icons/GithubIcon'
 
@@ -25,7 +26,7 @@ function TopLevelNavItem({
     <li className={className}>
       <Link
         href={href}
-        className="text-sm leading-5 text-slate-700 transition hover:text-slate-900"
+        className="text-sm leading-5 text-slate-700 transition hover:text-slate-900 dark:text-slate-200 dark:hover:text-white"
       >
         {children}
       </Link>
@@ -47,7 +48,7 @@ export function Header({
     <div
       className={clsx(
         className,
-        'fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-8 bg-white px-4 transition sm:px-6 lg:z-30 lg:px-8',
+        'fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-8 bg-white px-4 transition sm:px-6 lg:z-30 lg:px-8 dark:bg-zinc-900',
       )}
     >
       {(
@@ -55,7 +56,7 @@ export function Header({
           className={clsx(
             'absolute inset-x-0 top-full h-px transition',
             (isInsideMobileNavigation || !mobileNavIsOpen) &&
-              'bg-zinc-900/7.5',
+              'bg-zinc-900/7.5 dark:bg-white/7.5',
           )}
         />
       )}
@@ -67,7 +68,7 @@ export function Header({
           <Logo className="h-6" />
         </Link>
       </div>
-      <div className="hidden lg:block lg:h-5 lg:w-px lg:bg-zinc-900/10" />
+      <div className="hidden lg:block lg:h-5 lg:w-px lg:bg-zinc-900/10 lg:dark:bg-white/15" />
       <ul role="list" className="flex items-center gap-8">
         <TopLevelNavItem href="/docs">Docs</TopLevelNavItem>
         <TopLevelNavItem href="/sdks" className="hidden sm:block">
@@ -89,13 +90,15 @@ export function Header({
         <nav className="hidden md:block">
           <ul role="list" className="flex items-center gap-6">
             <TopLevelNavItem href="https://bsky.app/profile/atproto.com">
-              <BlueskyIcon className="h-5 w-5 fill-slate-900" />
+              <BlueskyIcon className="h-5 w-5 fill-slate-900 dark:fill-slate-50" />
             </TopLevelNavItem>
             <TopLevelNavItem href="https://github.com/bluesky-social/atproto">
-              <GithubIcon className="h-6 w-6 fill-slate-900" />
+              <GithubIcon className="h-6 w-6 fill-slate-900 dark:fill-slate-50" />
             </TopLevelNavItem>
           </ul>
         </nav>
+        <div className="hidden md:block md:h-5 md:w-px md:bg-zinc-900/10 md:dark:bg-white/15" />
+        <ThemeToggle />
       </div>
     </div>
   )

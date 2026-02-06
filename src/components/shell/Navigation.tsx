@@ -38,7 +38,7 @@ function TopLevelNavItem({
     <li className="md:hidden">
       <Link
         href={href}
-        className="block py-1 text-sm text-slate-600 transition hover:text-slate-900"
+        className="block py-1 text-sm text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
       >
         {children}
       </Link>
@@ -79,18 +79,18 @@ function NavLink({
         isSubpage ? 'ml-4' : '',
         isSubpage ? 'text-sm' : 'text-md',
         active || !isSubpage
-          ? 'text-black'
-          : 'text-slate-700 hover:text-slate-900',
+          ? 'text-black dark:text-white'
+          : 'text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white',
         active
-          ? 'bg-zinc-100'
-          : 'hover:bg-zinc-50',
+          ? 'bg-zinc-100 dark:bg-zinc-800'
+          : 'hover:bg-zinc-50 dark:hover:bg-zinc-800',
       )}
       {...linkProps}
     >
       {icon && (
         <Icon
           icon={icon}
-          className="size-[18px] fill-none stroke-black"
+          className="size-[18px] fill-none stroke-black dark:stroke-white"
         />
       )}
       <span className="flex items-center gap-1 truncate">
@@ -114,10 +114,10 @@ function NavLink({
       </span>
       <span className="flex-1" />
       {chevron == 'right' && (
-        <ChevronRightIcon className="size-4 fill-black" />
+        <ChevronRightIcon className="size-4 fill-black dark:fill-white" />
       )}
       {chevron == 'down' && (
-        <ChevronDownIcon className="size-4 fill-black" />
+        <ChevronDownIcon className="size-4 fill-black dark:fill-white" />
       )}
     </Link>
   )
@@ -144,11 +144,11 @@ function NavigationGroup({
   return (
     <li
       className={clsx(
-        'relative border-b border-zinc-900/10 py-4',
+        'relative border-b border-zinc-900/10 py-4 dark:border-white/10',
         className,
       )}
     >
-      <h2 className="px-3 text-xs font-medium uppercase text-slate-500">
+      <h2 className="px-3 text-xs font-medium uppercase text-slate-500 dark:text-slate-300">
         {group.title}
       </h2>
       <ul role="list" className="border-l border-transparent">

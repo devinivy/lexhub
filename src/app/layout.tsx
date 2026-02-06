@@ -2,6 +2,7 @@ import './reset.css'
 import './globals.css'
 
 import type { Metadata } from 'next'
+import { Providers } from './providers'
 
 export const metadata: Metadata = {
   title: 'LexHub - Explore ideas. Remix code. Build amazing protocols.',
@@ -13,7 +14,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -26,7 +27,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-white antialiased">{children}</body>
+      <body className="flex min-h-full bg-white antialiased dark:bg-zinc-900">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   )
 }

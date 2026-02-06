@@ -11,7 +11,7 @@ export default function AppLayout({
   return (
     <div className="h-full lg:ml-72">
       <header className="contents lg:pointer-events-none lg:fixed lg:inset-0 lg:top-14 lg:z-40 lg:flex">
-        <div className="contents lg:pointer-events-auto lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:px-5 lg:pb-8 lg:pt-4">
+        <div className="contents lg:pointer-events-auto lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:dark:border-white/10 lg:px-5 lg:pb-8 lg:pt-4">
           <Header sidebar={sidebar} />
           {sidebar}
         </div>

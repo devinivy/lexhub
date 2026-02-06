@@ -18,7 +18,7 @@ export function PageHeader({
         </h1>
         {(description || children) && (
           <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            {description && <div className="text-lg text-zinc-600">{description}</div>}
+            {description && <div className="text-lg text-zinc-600 dark:text-zinc-400">{description}</div>}
             {children}
           </div>
         )}

@@ -99,19 +99,29 @@
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.8;
 
-  /* NOTE(caidanw): Disabled automatic dark mode for now */
-  /* @media (prefers-color-scheme: dark) { */
-  /*   --theme-background: var(--color-background); */
-  /*   --theme-text: var(--color-text-inverse); */
-  /* } */
 }
 
-/* TODO(caidanw): Re-enabled when dark mode is supported */
-/* @media (prefers-color-scheme: dark) { */
-/*   html { */
-/*     color-scheme: dark; */
-/*   } */
-/* } */
+html.dark {
+  color-scheme: dark;
+
+  --color-primary: #5a7cff;
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #a0a8b4;
+  --color-text-tertiary: #6b7280;
+  --color-text-muted: #6b7280;
+  --color-text-hover: #d1d5db;
+  --color-border: #2e3440;
+  --color-border-strong: #3b4252;
+  --color-background: #18181b;
+  --color-background-subtle: #1f1f23;
+  --color-background-muted: #27272a;
+  --color-background-accent: #1a2332;
+  --color-success: #22c55e;
+  --color-button-inactive: #52525b;
+
+  --tree-line-color: #3b4252;
+  --tree-line-color-active: #6b7280;
+}
 
 :root {
   --tree-line-color: #e0e0e0;

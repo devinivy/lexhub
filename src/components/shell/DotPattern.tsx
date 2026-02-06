@@ -32,7 +32,7 @@ export function DotPattern(props: React.ComponentPropsWithoutRef<'svg'>) {
 export function DotPatternBackground() {
   return (
     <DotPattern
-      className="absolute inset-0 fill-slate-200"
+      className="absolute inset-0 fill-slate-200 dark:fill-slate-800"
       width="100%"
       height="100%"
     />
