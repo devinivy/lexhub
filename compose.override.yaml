@@ -12,7 +12,7 @@ services:
     scale: 0
 
   tap:
-    restart: no
+    restart: "no"
     # Allows TAP to reach localhost on the host (required for Linux, ignored on macOS/Windows)
     network_mode: host
     ports: []
@@ -26,7 +26,7 @@ services:
       # - TAP_WEBHOOK_URL=http://localhost:10000/api/ingest
 
   postgres:
-    restart: no
+    restart: "no"
     command:
       - 'postgres'
       - '-c'

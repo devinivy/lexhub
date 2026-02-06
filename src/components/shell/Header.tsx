@@ -1,0 +1,102 @@
+'use client'
+
+import Link from 'next/link'
+import clsx from 'clsx'
+
+import { Logo } from '@/components/shell/Logo'
+import {
+  MobileNavigation,
+  useIsInsideMobileNavigation,
+} from '@/components/shell/MobileNavigation'
+import { useMobileNavigationStore } from '@/components/shell/MobileNavigation'
+import { BlueskyIcon } from './icons/BlueskyIcon'
+import { GithubIcon } from './icons/GithubIcon'
+
+function TopLevelNavItem({
+  className,
+  href,
+  children,
+}: {
+  className?: string
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <li className={className}>
+      <Link
+        href={href}
+        className="text-sm leading-5 text-slate-700 transition hover:text-slate-900"
+      >
+        {children}
+      </Link>
+    </li>
+  )
+}
+
+export function Header({
+  className,
+  sidebar,
+}: {
+  className?: string
+  sidebar?: React.ReactNode
+}) {
+  let { isOpen: mobileNavIsOpen } = useMobileNavigationStore()
+  let isInsideMobileNavigation = useIsInsideMobileNavigation()
+
+  return (
+    <div
+      className={clsx(
+        className,
+        'fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-8 bg-white px-4 transition sm:px-6 lg:z-30 lg:px-8',
+      )}
+    >
+      {(
+        <div
+          className={clsx(
+            'absolute inset-x-0 top-full h-px transition',
+            (isInsideMobileNavigation || !mobileNavIsOpen) &&
+              'bg-zinc-900/7.5',
+          )}
+        />
+      )}
+      <div className="flex items-center gap-4">
+        <div className="lg:hidden">
+          <MobileNavigation sidebar={sidebar} />
+        </div>
+        <Link href="/" aria-label="Home">
+          <Logo className="h-6" />
+        </Link>
+      </div>
+      <div className="hidden lg:block lg:h-5 lg:w-px lg:bg-zinc-900/10" />
+      <ul role="list" className="flex items-center gap-8">
+        <TopLevelNavItem href="/docs">Docs</TopLevelNavItem>
+        <TopLevelNavItem href="/sdks" className="hidden sm:block">
+          SDKs
+        </TopLevelNavItem>
+      </ul>
+      <div className="hidden flex-1 sm:flex" />
+      <div className="flex items-center gap-5">
+        <nav className="hidden pr-4 xl:block">
+          <ul role="list" className="flex items-center gap-8">
+            <TopLevelNavItem href="https://blueskydirectory.com/">
+              Showcase
+            </TopLevelNavItem>
+            <TopLevelNavItem href="https://docs.bsky.app/blog">
+              Blog
+            </TopLevelNavItem>
+          </ul>
+        </nav>
+        <nav className="hidden md:block">
+          <ul role="list" className="flex items-center gap-6">
+            <TopLevelNavItem href="https://bsky.app/profile/atproto.com">
+              <BlueskyIcon className="h-5 w-5 fill-slate-900" />
+            </TopLevelNavItem>
+            <TopLevelNavItem href="https://github.com/bluesky-social/atproto">
+              <GithubIcon className="h-6 w-6 fill-slate-900" />
+            </TopLevelNavItem>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  )
+}

@@ -1,5 +1,4 @@
 import Link from '@/components/Link'
-import { Card } from '@/components/Card'
 import CubeIcon from '@/components/icons/CubeIcon'
 import { Readme } from '@/components/Readme'
 import styles from './NamespacePage.module.css'
@@ -18,12 +17,8 @@ export interface NamespacePageProps {
 
 export function NamespacePage({ prefix, children }: NamespacePageProps) {
   return (
-    <article className={styles.root}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{prefix}</h1>
-      </header>
-
-      <Card width="full" className={styles.card}>
+    <article className="flex h-full flex-col pb-24 pt-8 md:pt-16">
+      <div className="flex-auto px-4 md:px-16 [html_:where(&>*)]:max-w-2xl [html_:where(&>*)]:lg:max-w-3xl">
         <div className={styles.grid}>
           {children.map((child) => (
             <Link
@@ -44,7 +39,7 @@ export function NamespacePage({ prefix, children }: NamespacePageProps) {
         </div>
 
         <Readme type="namespace" nsid={prefix} className={styles.readme} />
-      </Card>
+      </div>
     </article>
   )
 }

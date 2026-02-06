@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { LexiconDoc } from '@atproto/lexicon'
 import { isValidNsid } from '@atproto/syntax'
 import {
@@ -91,7 +92,7 @@ async function getSubjectChildren(
  * @param subjectPath - The path being viewed
  * @param lexiconDoc - Optional pre-fetched lexicon doc (to avoid re-fetching)
  */
-async function getTreeData(
+export const getTreeData = cache(async function getTreeData(
   subjectPath: string,
   lexiconDoc?: LexiconDoc | null,
 ): Promise<TreeData> {
@@ -130,7 +131,7 @@ async function getTreeData(
   })
 
   return { parent, subjectPath, root }
-}
+})
 
 // Page data types
 

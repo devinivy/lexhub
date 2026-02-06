@@ -19,6 +19,8 @@
     "@atproto/lexicon-resolver": "^0.2.4",
     "@atproto/syntax": "^0.4.2",
     "@atproto/tap": "^0.0.2",
+    "@headlessui/react": "^2.2.0",
+    "clsx": "^2.1.0",
     "date-fns": "^4.1.0",
     "drizzle-kit": "^0.31.7",
     "drizzle-orm": "^0.44.7",
@@ -32,14 +34,18 @@
     "remark-rehype": "^11.1.2",
     "shiki": "^3.21.0",
     "unified": "^11.0.5",
-    "zod": "^4.1.13"
+    "zod": "^4.1.13",
+    "zustand": "^5"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.17",
     "babel-plugin-react-compiler": "1.0.0",
+    "postcss": "^8.4.33",
     "prettier": "^3.7.4",
+    "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }
 }

@@ -1,12 +1,10 @@
 import { codeToHtml } from 'shiki'
-import { Card } from '@/components/Card'
 import {
   DetailsGroupControls,
   DetailsGroupProvider,
 } from '@/components/DetailsGroup'
 import { Readme } from '@/components/Readme'
 import { SchemaDefinition } from '@/components/SchemaDefinition'
-import { VersionDropdown } from '@/components/VersionDropdown'
 import { compareDefNames } from '@/util/sort'
 import type { LexiconDoc } from '@atproto/lexicon'
 import type { LexiconVersion } from '@/db/queries'
@@ -39,19 +37,8 @@ export async function LexiconPage({
   )
 
   return (
-    <article className={styles.root}>
-      <header className={styles.header}>
-        <div className={styles.titleRow}>
-          <h1 className={styles.title}>{lexicon.id}</h1>
-          <VersionDropdown
-            nsid={lexicon.id}
-            currentCid={currentCid}
-            versions={versions}
-          />
-        </div>
-      </header>
-
-      <Card width="full" className={styles.card}>
+    <article className="flex h-full flex-col pb-24 pt-8 md:pt-16">
+      <div className="flex-auto px-4 md:px-16 [html_:where(&>*)]:max-w-2xl [html_:where(&>*)]:lg:max-w-3xl">
         <Readme type="lexicon" nsid={lexicon.id} className={styles.readme} />
         <DetailsGroupProvider>
           <div className={styles.defListHeader}>
@@ -72,7 +59,7 @@ export async function LexiconPage({
             ))}
           </ul>
         </DetailsGroupProvider>
-      </Card>
+      </div>
     </article>
   )
 }
