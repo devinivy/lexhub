@@ -48,7 +48,11 @@ export function Header({
     <div
       className={clsx(
         className,
-        'fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-8 bg-white px-4 transition sm:px-6 lg:z-30 lg:px-8 dark:bg-zinc-900',
+        'fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-8 px-4 transition sm:px-6 lg:z-30 lg:px-8',
+        !isInsideMobileNavigation && 'backdrop-blur-sm dark:backdrop-blur',
+        isInsideMobileNavigation
+          ? 'bg-white dark:bg-zinc-900'
+          : 'bg-white/[0.9] dark:bg-zinc-900/[0.8]',
       )}
     >
       {(

@@ -92,7 +92,9 @@ function MobileNavigationDialog({
 
       <DialogPanel>
         <TransitionChild>
-          <Header className="data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in" />
+          <div className="data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in">
+            <Header />
+          </div>
         </TransitionChild>
 
         <TransitionChild>
