@@ -158,13 +158,15 @@ export interface RootNamespace {
 
 const FEATURED_NAMESPACES = [
   'app.bsky',
+  'at.margin',
   'chat.bsky',
-  'com.atproto',
-  'tools.ozone',
-  'xyz.statusphere',
-  'org.robocracy',
   'com.atprofile',
+  'com.atproto',
+  'org.robocracy',
+  'site.standard',
+  'tools.ozone',
   'uk.skyblur',
+  'xyz.statusphere',
 ]
 
 /**

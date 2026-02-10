@@ -62,7 +62,7 @@ export default function Search(props: SearchProps) {
   const {
     onChange,
     onSearch,
-    placeholder = 'Search Lexicons, Namespaces...',
+    placeholder = 'Which Lexicon are you looking for?',
     buttonText = 'Search',
     alwaysActive = false,
   } = props

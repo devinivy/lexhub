@@ -1,7 +1,6 @@
-import cardStyles from '@/components/Card.module.css'
 import styles from './NamespaceTabs.module.css'
 
-import { Card, CardBody, CardHeader } from '@/components/Card'
+import { Card, CardBody } from '@/components/Card'
 import Link from '@/components/Link'
 import {
   Table,
@@ -15,8 +14,6 @@ import {
 import type { RootNamespace } from '@/db/queries'
 import clsx from '@/util/clsx'
 
-const MAX_RECENT_NAMESPACES = 11
-
 export interface NamespaceTabsProps {
   featured: RootNamespace[]
   recent: RootNamespace[]
@@ -26,39 +23,26 @@ export interface NamespaceTabsProps {
 export default function NamespaceTabs(props: NamespaceTabsProps) {
   const { featured, recent, className } = props
 
+  // Combine featured and recent, deduplicating by prefix
+  const seen = new Set(featured.map((ns) => ns.prefix))
+  const combined = [
+    ...featured,
+    ...recent.filter((ns) => !seen.has(ns.prefix)),
+  ]
+
   return (
     <Card height="full" className={clsx(styles.card, className)}>
-      <CardHeader>
-        <h3 className={cardStyles.title}>Namespaces</h3>
-      </CardHeader>
       <CardBody>
-        <section className={styles.section}>
-          <h4 className={styles.sectionTitle}>Featured</h4>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Namespace</TableHead>
-                <TableHead># of Lexicons</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>{featured.map(NamespaceTableRow)}</TableBody>
-          </Table>
-        </section>
-
-        <section className={styles.section}>
-          <h4 className={styles.sectionTitle}>Recently Updated</h4>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Namespace</TableHead>
-                <TableHead># of Lexicons</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recent.slice(0, MAX_RECENT_NAMESPACES).map(NamespaceTableRow)}
-            </TableBody>
-          </Table>
-        </section>
+        <h4 className={styles.sectionTitle}>Featured &amp; Recently Updated</h4>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Namespace</TableHead>
+              <TableHead># of Lexicons</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>{combined.slice(0, 10).map(NamespaceTableRow)}</TableBody>
+        </Table>
       </CardBody>
     </Card>
   )

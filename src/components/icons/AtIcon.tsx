@@ -14,7 +14,7 @@ export default function AtIcon(props: IconProps) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#2D68F8"
+      stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
