@@ -14,7 +14,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -28,7 +28,9 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full bg-white antialiased dark:bg-zinc-900">
-        <Providers>{children}</Providers>
+        <Providers>
+          <div className="w-full">{children}</div>
+        </Providers>
       </body>
     </html>
   )

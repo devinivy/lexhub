@@ -25,16 +25,8 @@ export default async function Page({ params, searchParams }: PageProps) {
 
   return (
     <>
-      <PageHeader title={path} description={<Breadcrumbs path={path} />}>
-        {data.type === 'lexicon' && (
-          <VersionDropdown
-            nsid={data.lexicon.id}
-            currentCid={data.currentCid}
-            versions={data.versions}
-          />
-        )}
-      </PageHeader>
-      <div className="flex items-start">
+      <PageHeader title={path} description={<Breadcrumbs path={path} />} />
+      <div className="flex max-w-2xl items-start lg:max-w-5xl">
         {data.type === 'lexicon' ? (
           <LexiconPage
             lexicon={data.lexicon}
@@ -44,7 +36,12 @@ export default async function Page({ params, searchParams }: PageProps) {
         ) : (
           <NamespacePage prefix={data.prefix} children={data.children} />
         )}
-        <div className="sticky top-[4.5rem] hidden xl:block xl:w-64 xl:shrink-0 xl:border-l xl:border-zinc-900/10 xl:pl-5 xl:pr-4 xl:pt-4">
+        <div className="sticky top-[4.5rem] hidden xl:block xl:w-64 xl:shrink-0 xl:pl-5 xl:pr-4 xl:pt-16">
+          {/* <VersionDropdown
+            nsid={data.type === 'lexicon' ? data.lexicon.id : ''}
+            currentCid={data.type === 'lexicon' ? data.currentCid : ''}
+            versions={data.type === 'lexicon' ? data.versions : []}
+          /> */}
           <NamespaceTree {...data.treeData} />
         </div>
       </div>

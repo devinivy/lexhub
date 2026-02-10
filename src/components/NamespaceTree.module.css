@@ -28,7 +28,7 @@
 .connector {
   fill: none;
   stroke: var(--tree-line-color);
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -36,7 +36,7 @@
 .connectorActive {
   fill: none;
   stroke: var(--tree-line-color-active);
-  stroke-width: 1.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: var(--path-length);

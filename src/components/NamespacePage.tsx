@@ -17,7 +17,7 @@ export interface NamespacePageProps {
 
 export function NamespacePage({ prefix, children }: NamespacePageProps) {
   return (
-    <article className="flex h-full flex-col pb-24 pt-8 md:pt-16">
+    <article className="flex min-w-0 flex-1 flex-col pb-24 pt-8 md:pt-16">
       <div className="flex-auto px-4 md:px-16 [html_:where(&>*)]:max-w-2xl [html_:where(&>*)]:lg:max-w-3xl">
         <div className={styles.grid}>
           {children.map((child) => (

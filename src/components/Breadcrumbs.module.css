@@ -15,7 +15,8 @@
 }
 
 .link {
-  font-size: var(--font-size-base);
+  font-size: inherit;
+  color: inherit;
 }
 
 .link:hover {
@@ -23,12 +24,12 @@
 }
 
 .separator {
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-base);
+  color: inherit;
+  font-size: inherit;
 }
 
 .current {
-  font-size: var(--font-size-base);
+  font-size: inherit;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
 }

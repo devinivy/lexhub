@@ -37,7 +37,7 @@ export async function LexiconPage({
   )
 
   return (
-    <article className="flex h-full flex-col pb-24 pt-8 md:pt-16">
+    <article className="flex min-w-0 flex-1 flex-col pb-24 pt-8 md:pt-16">
       <div className="flex-auto px-4 md:px-16 [html_:where(&>*)]:max-w-2xl [html_:where(&>*)]:lg:max-w-3xl">
         <Readme type="lexicon" nsid={lexicon.id} className={styles.readme} />
         <DetailsGroupProvider>
