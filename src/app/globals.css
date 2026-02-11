@@ -22,6 +22,7 @@ html {
   --color-text-footer: #ced4da;
   --color-text-inverse: #ffffff;
   --color-border: #e5e7eb;
+  --color-border-light: color-mix(in srgb, #e5e7eb 50%, transparent);
   --color-border-strong: #d1d5db;
   --color-background: #ffffff;
   --color-background-subtle: #f9fafb;
@@ -108,6 +109,7 @@ html.dark {
   --color-text-muted: #6b7280;
   --color-text-hover: #d1d5db;
   --color-border: #2e3440;
+  --color-border-light: color-mix(in srgb, #2e3440 50%, transparent);
   --color-border-strong: #3b4252;
   --color-background: #18181b;
   --color-background-subtle: #1f1f23;

@@ -18,8 +18,8 @@ export function FieldTable({ fields }: FieldTableProps) {
         </thead>
         <tbody>
           {fields.map((field) => (
-            <tr key={field.name} className="last:[&_td]:border-b-0">
-              <td className="p-2 align-top border-b border-[var(--color-border)]/50 w-1/5 whitespace-nowrap">
+            <tr key={field.name}>
+              <td className="p-2 align-top border-b border-[var(--color-border-light)] w-1/5 whitespace-nowrap">
                 <span className="text-sm">
                   {field.name}
                   {field.required && (
@@ -30,12 +30,12 @@ export function FieldTable({ fields }: FieldTableProps) {
                   <span className="inline-block ml-2 text-xs font-medium text-[var(--color-text-muted)] uppercase">nullable</span>
                 )}
               </td>
-              <td className="p-2 align-top border-b border-[var(--color-border)]/50 w-1/5 whitespace-nowrap">
+              <td className="p-2 align-top border-b border-[var(--color-border-light)] w-1/5 whitespace-nowrap">
                 <span className="text-xs text-[var(--color-text-secondary)]">
                   <TypeDisplay prop={field.prop} />
                 </span>
               </td>
-              <td className="p-2 align-top border-b border-[var(--color-border)]/50">
+              <td className="p-2 align-top border-b border-[var(--color-border-light)]">
                 {field.description && (
                   <p className="text-[var(--color-text-secondary)] text-xs leading-normal">{field.description}</p>
                 )}

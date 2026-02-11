@@ -101,11 +101,11 @@ export function ScalarTypeView({ def }: { def: LexUserType }) {
       </thead>
       <tbody>
         {properties.map((prop) => (
-          <tr key={prop.name} className="last:[&_td]:border-b-0">
-            <td className="p-2 align-top border-b border-[var(--color-border)]/50 w-1/5 whitespace-nowrap">
+          <tr key={prop.name}>
+            <td className="p-2 align-top border-b border-[var(--color-border-light)] w-1/5 whitespace-nowrap">
               <span className="text-sm">{prop.name}</span>
             </td>
-            <td className="p-2 align-top border-b border-[var(--color-border)]/50">
+            <td className="p-2 align-top border-b border-[var(--color-border-light)]">
               <span className="text-xs text-[var(--color-text-secondary)]">{prop.value}</span>
             </td>
           </tr>
