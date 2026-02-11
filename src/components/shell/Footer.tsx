@@ -1,4 +1,3 @@
-import Link from 'next/link'
 
 function BlueskyIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -30,10 +29,10 @@ function SocialLink({
   children: React.ReactNode
 }) {
   return (
-    <Link href={href} className="group">
+    <a href={href} className="group">
       <span className="sr-only">{children}</span>
       <Icon className="h-5 w-5 fill-zinc-700 transition group-hover:fill-zinc-900 dark:group-hover:fill-zinc-500" />
-    </Link>
+    </a>
   )
 }
 

@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Logo } from '@/components/shell/Logo'
@@ -24,12 +23,12 @@ function TopLevelNavItem({
 }) {
   return (
     <li className={className}>
-      <Link
+      <a
         href={href}
         className="text-sm leading-5 text-slate-700 transition hover:text-slate-900 dark:text-slate-200 dark:hover:text-white"
       >
         {children}
-      </Link>
+      </a>
     </li>
   )
 }
@@ -68,9 +67,9 @@ export function Header({
         <div className="lg:hidden">
           <MobileNavigation sidebar={sidebar} />
         </div>
-        <Link href="/" aria-label="Home">
+        <a href="/" aria-label="Home">
           <Logo className="h-6" />
-        </Link>
+        </a>
       </div>
       <div className="hidden lg:block lg:h-5 lg:w-px lg:bg-zinc-900/10 lg:dark:bg-white/15" />
       <ul role="list" className="flex items-center gap-8">

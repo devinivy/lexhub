@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
@@ -36,12 +35,12 @@ function TopLevelNavItem({
 }) {
   return (
     <li className="md:hidden">
-      <Link
+      <a
         href={href}
         className="block py-1 text-sm text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
       >
         {children}
-      </Link>
+      </a>
     </li>
   )
 }
@@ -71,7 +70,7 @@ function NavLink({
     : {}
 
   return (
-    <Link
+    <a
       href={href}
       aria-current={active ? 'page' : undefined}
       className={clsx(
@@ -119,7 +118,7 @@ function NavLink({
       {chevron == 'down' && (
         <ChevronDownIcon className="size-4 fill-black dark:fill-white" />
       )}
-    </Link>
+    </a>
   )
 }
 
@@ -132,11 +131,16 @@ function NavigationGroup({
 }) {
   let isInsideMobileNavigation = useIsInsideMobileNavigation()
   let [pathname] = useInitialValue([usePathname()], isInsideMobileNavigation)
+  const basePath = process.env.__NEXT_ROUTER_BASEPATH || ''
+
+  function isLinkActive(href: string) {
+    return href === pathname || href === basePath
+  }
 
   const activePage = group.links.find((link) => {
-    if (link.href === pathname) return true
+    if (isLinkActive(link.href)) return true
     if (link.links) {
-      return link.links.some((sublink) => sublink.href === pathname)
+      return link.links.some((sublink) => isLinkActive(sublink.href))
     }
     return false
   })
@@ -160,7 +164,7 @@ function NavigationGroup({
               <NavLink
                 href={link.href}
                 icon={link.icon}
-                active={link.href === pathname}
+                active={isLinkActive(link.href)}
                 chevron={
                   hasChildren ? (isExpanded ? 'down' : 'right') : undefined
                 }
@@ -174,7 +178,7 @@ function NavigationGroup({
                       <NavLink
                         href={sublink.href}
                         icon={sublink.icon}
-                        active={sublink.href === pathname}
+                        active={isLinkActive(sublink.href)}
                         isSubpage
                       >
                         {sublink.title}
@@ -229,6 +233,7 @@ export const navigation: Array<NavGroup> = [
         ],
       },
       { title: 'SDKs', icon: 'cube', href: '/sdks' },
+      { title: 'Lexicon Reference', icon: 'magnifying-glass', href: '/lexicons' },
       {
         title: 'Cookbook',
         icon: 'book',

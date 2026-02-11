@@ -56,6 +56,7 @@ export interface SearchProps {
   placeholder?: string
   buttonText?: string
   alwaysActive?: boolean
+  autoFocus?: boolean
 }
 
 export default function Search(props: SearchProps) {
@@ -65,6 +66,7 @@ export default function Search(props: SearchProps) {
     placeholder = 'Which Lexicon are you looking for?',
     buttonText = 'Search',
     alwaysActive = false,
+    autoFocus = false,
   } = props
 
   const router = useRouter()
@@ -210,6 +212,7 @@ export default function Search(props: SearchProps) {
           }}
           onKeyDown={handleKeyDown}
           className={styles.input}
+          autoFocus={autoFocus}
           autoComplete="off"
           spellCheck={false}
         />

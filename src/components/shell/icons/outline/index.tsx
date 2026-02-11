@@ -10,6 +10,7 @@ import { DocumentTextIcon } from './DocumentTextIcon'
 import { FlagIcon } from './FlagIcon'
 import { HomeIcon } from './HomeIcon'
 import { KeyIcon } from './KeyIcon'
+import { MagnifyingGlassIcon } from './MagnifyingGlassIcon'
 import { MediaIcon } from './MediaIcon'
 import { PuzzlePieceIcon } from './PuzzlePieceIcon'
 import { QuestionIcon } from './QuestionIcon'
@@ -29,6 +30,7 @@ export type OutlineIconEnum =
   | 'flag'
   | 'home'
   | 'key'
+  | 'magnifying-glass'
   | 'media'
   | 'paper-airplane'
   | 'puzzle-piece'
@@ -71,6 +73,9 @@ export function Icon(
   }
   if (props.icon === 'key') {
     return <KeyIcon {...props} />
+  }
+  if (props.icon === 'magnifying-glass') {
+    return <MagnifyingGlassIcon {...props} />
   }
   if (props.icon === 'media') {
     return <MediaIcon {...props} />

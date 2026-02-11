@@ -5,9 +5,12 @@ import type { Metadata } from 'next'
 import { Providers } from './providers'
 
 export const metadata: Metadata = {
-  title: 'LexHub - Explore ideas. Remix code. Build amazing protocols.',
+  title: {
+    template: '%s - AT Protocol',
+    default: 'Lexicon Reference - AT Protocol',
+  },
   description:
-    'Jump into the ecosystem and explore real examples. See how builders solve problems, test ideas, and turn concepts into protocols.',
+    'Explore the AT Protocol ecosystem. Browse lexicons, namespaces, and schemas published by builders across the network.',
 }
 
 export default function RootLayout({

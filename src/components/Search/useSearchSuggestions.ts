@@ -57,8 +57,9 @@ export function useSearchSuggestions(
     setIsLoading(true)
     setError(null)
 
+    const basePath = process.env.__NEXT_ROUTER_BASEPATH || ''
     fetch(
-      `/api/search/suggest?type=nsid&query=${encodeURIComponent(debounced)}&limit=${limit}`,
+      `${basePath}/api/search/suggest?type=nsid&query=${encodeURIComponent(debounced)}&limit=${limit}`,
       { signal: controller.signal },
     )
       .then(async (res) => {
