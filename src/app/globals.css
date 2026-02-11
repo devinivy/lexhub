@@ -28,7 +28,6 @@ html {
   --color-background-muted: #f3f4f6;
   --color-background-accent: #eff6ff;
   --color-success: #16a34a;
-  --color-button-inactive: #d4d4d4;
 
   /* Typography */
   --font-family-sans:
@@ -36,9 +35,6 @@ html {
   --font-family-mono:
     'IBM Plex Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Courier New',
     monospace;
-  --font-family:
-    -apple-system, BlinkMacSystemFont, helvetica neue, helvetica, sans-serif;
-  --font-family-serif: Georgia, Times New Roman, serif;
 
   /* Font Sizes */
   --font-size-xs: 0.75rem;
@@ -48,7 +44,6 @@ html {
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2.5rem;
   --font-size-3xl: 3rem;
-  --font-size-4xl: 4rem;
 
   /* Font Weights */
   --font-weight-light: 300;
@@ -65,7 +60,6 @@ html {
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
 
@@ -84,7 +78,6 @@ html {
   --container-sm: 42rem;
   --container-md: 56rem;
   --container-lg: 81.25rem;
-  --container-xl: 87.5rem;
 
   /*
    * Breakpoints (reference for @media queries - CSS vars can't be used in media conditions)
@@ -121,7 +114,6 @@ html.dark {
   --color-background-muted: #27272a;
   --color-background-accent: #1a2332;
   --color-success: #22c55e;
-  --color-button-inactive: #52525b;
 
   --tree-line-color: rgb(63 63 70);
   --tree-line-color-active: rgb(161 161 170);
@@ -148,4 +140,190 @@ a {
 /* Hide scrollbars on inert elements (e.g. mobile nav backdrop) */
 [inert] ::-webkit-scrollbar {
   display: none;
+}
+
+/* Code block styles (shiki-rendered HTML) */
+.code-block pre {
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-muted) !important;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.code-block code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+}
+
+/* Schema definition JSON view (shiki-rendered HTML) */
+.schema-block pre {
+  margin: 0;
+  padding: var(--space-4);
+  background-color: var(--color-background-subtle) !important;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  font-family: var(--font-family-mono);
+}
+
+.schema-block code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+}
+
+/* Namespace tree SVG connectors */
+.tree-connector {
+  fill: none;
+  stroke: var(--tree-line-color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree-connector-active {
+  fill: none;
+  stroke: var(--tree-line-color-active);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--path-length);
+  stroke-dashoffset: var(--path-length);
+  animation: drawLine 0.4s ease-out forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Readme content styles (markdown-rendered HTML) */
+.readme-content {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+}
+
+.readme-content h1,
+.readme-content h2,
+.readme-content h3,
+.readme-content h4 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.readme-content h1:first-child,
+.readme-content h2:first-child,
+.readme-content h3:first-child {
+  margin-top: 0;
+}
+
+.readme-content h1 {
+  font-size: var(--font-size-2xl);
+}
+
+.readme-content h2 {
+  font-size: var(--font-size-xl);
+}
+
+.readme-content h3 {
+  font-size: var(--font-size-lg);
+}
+
+.readme-content p {
+  margin: var(--space-4) 0;
+}
+
+.readme-content p:first-child {
+  margin-top: 0;
+}
+
+.readme-content p:last-child {
+  margin-bottom: 0;
+}
+
+.readme-content ul,
+.readme-content ol {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-6);
+}
+
+.readme-content li {
+  margin: var(--space-2) 0;
+}
+
+.readme-content code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  background: var(--color-background-muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.readme-content pre {
+  background: var(--color-background-muted);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+}
+
+.readme-content pre code {
+  background: none;
+  padding: 0;
+  font-size: var(--font-size-sm);
+}
+
+.readme-content a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.readme-content a:hover {
+  text-decoration: underline;
+}
+
+.readme-content blockquote {
+  border-left: 0.25rem solid var(--color-border);
+  padding-left: var(--space-4);
+  margin: var(--space-4) 0;
+  color: var(--color-text-secondary);
+}
+
+.readme-content hr {
+  border: none;
+  border-top: 0.0625rem solid var(--color-border);
+  margin: var(--space-6) 0;
+}
+
+.readme-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.readme-content table {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: var(--space-4) 0;
+}
+
+.readme-content th,
+.readme-content td {
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  text-align: left;
+}
+
+.readme-content th {
+  background: var(--color-background-subtle);
+  font-weight: var(--font-weight-semibold);
 }

@@ -1,5 +1,4 @@
 import { codeToHtml } from 'shiki'
-import styles from './CodeBlock.module.css'
 
 interface CodeBlockProps {
   code: string
@@ -19,7 +18,7 @@ export async function CodeBlock({
 
   return (
     <div
-      className={`${styles.codeBlock} ${className ?? ''}`}
+      className={`code-block overflow-x-auto ${className ?? ''}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

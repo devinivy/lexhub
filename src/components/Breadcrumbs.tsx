@@ -1,5 +1,4 @@
 import Link from '@/components/Link'
-import styles from './Breadcrumbs.module.css'
 
 export interface BreadcrumbsProps {
   /** The full NSID or namespace prefix (e.g., "app.bsky.actor.profile") */
@@ -22,19 +21,19 @@ export function Breadcrumbs({ path, className }: BreadcrumbsProps) {
 
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className={styles.list}>
+      <ol className="flex flex-wrap items-center gap-1 list-none p-0 m-0">
         {crumbs.map(({ label, path, isLast }) => (
-          <li key={path} className={styles.item}>
+          <li key={path} className="flex items-center gap-1">
             {isLast ? (
-              <span className={styles.current} aria-current="page">
+              <span className="text-[length:inherit] font-medium text-[var(--color-text-primary)]" aria-current="page">
                 {label}
               </span>
             ) : (
               <>
-                <Link href={`/${path}`} variant="muted" className={styles.link}>
+                <Link href={`/${path}`} variant="muted" className="text-[length:inherit] text-inherit hover:text-[var(--color-text-primary)]">
                   {label}
                 </Link>
-                <span className={styles.separator} aria-hidden="true">
+                <span className="text-inherit text-[length:inherit]" aria-hidden="true">
                   ›
                 </span>
               </>

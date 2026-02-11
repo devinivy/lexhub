@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { LexPermission, LexPermissionSet } from '@atproto/lexicon'
-import styles from '../SchemaDefinition.module.css'
 
 function getPermissionStringArray(perm: LexPermission, key: string): string[] {
   const value = perm[key]
@@ -49,30 +48,30 @@ export function PermissionSetTypeView({ def }: { def: LexPermissionSet }) {
   const rpcPermissions = def.permissions.filter((p) => p.resource === 'rpc')
 
   return (
-    <div className={styles.fieldSections}>
+    <div className="flex flex-col gap-6 mt-4">
       {def.title && (
-        <div className={styles.permissionSetHeader}>
-          <h3 className={styles.permissionSetTitle}>{def.title}</h3>
+        <div>
+          <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">{def.title}</h3>
           {def.detail && (
-            <p className={styles.permissionSetDetail}>{def.detail}</p>
+            <p className="text-sm text-[var(--color-text-secondary)]">{def.detail}</p>
           )}
         </div>
       )}
 
       {repoPermissions.length > 0 && (
-        <section className={styles.fieldSection}>
-          <h4 className={styles.fieldSectionTitle}>Repo Collections</h4>
+        <section className="flex flex-col">
+          <h4 className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider mb-2">Repo Collections</h4>
           {repoPermissions.map((p, i) => {
             const { collections, actions } = getRepoPermissionInfo(p)
             return (
-              <div key={i} className={styles.permissionGroup}>
-                <p className={styles.permissionActions}>
+              <div key={i}>
+                <p className="mb-2 text-sm text-[var(--color-text-secondary)]">
                   Actions: {actions.join(', ')}
                 </p>
-                <ul className={styles.permissionList}>
+                <ul className="list-none p-0 m-0 overflow-x-auto">
                   {collections.map((col, j) => (
-                    <li key={`${i}-${j}`} className={styles.permissionItem}>
-                      <Link href={`/${col}`} className={styles.fieldRefLink}>
+                    <li key={`${i}-${j}`} className="text-sm font-mono whitespace-nowrap">
+                      <Link href={`/${col}`} className="text-[var(--color-primary)] no-underline hover:underline">
                         {col}
                       </Link>
                     </li>
@@ -85,17 +84,17 @@ export function PermissionSetTypeView({ def }: { def: LexPermissionSet }) {
       )}
 
       {rpcPermissions.length > 0 && (
-        <section className={styles.fieldSection}>
-          <h4 className={styles.fieldSectionTitle}>RPC Methods</h4>
+        <section className="flex flex-col">
+          <h4 className="text-xs font-medium text-[var(--color-text-secondary)] uppercase tracking-wider mb-2">RPC Methods</h4>
           {rpcPermissions.map((p, i) => {
             const { methods, audience } = getRpcPermissionInfo(p)
             return (
-              <div key={i} className={styles.permissionGroup}>
-                <p className={styles.permissionActions}>Audience: {audience}</p>
-                <ul className={styles.permissionList}>
+              <div key={i}>
+                <p className="mb-2 text-sm text-[var(--color-text-secondary)]">Audience: {audience}</p>
+                <ul className="list-none p-0 m-0 overflow-x-auto">
                   {methods.map((method, j) => (
-                    <li key={`${i}-${j}`} className={styles.permissionItem}>
-                      <Link href={`/${method}`} className={styles.fieldRefLink}>
+                    <li key={`${i}-${j}`} className="text-sm font-mono whitespace-nowrap">
+                      <Link href={`/${method}`} className="text-[var(--color-primary)] no-underline hover:underline">
                         {method}
                       </Link>
                     </li>
@@ -108,7 +107,7 @@ export function PermissionSetTypeView({ def }: { def: LexPermissionSet }) {
       )}
 
       {def.permissions.length === 0 && (
-        <div className={styles.noFields}>No permissions defined.</div>
+        <div className="mt-4 p-4 text-[var(--color-text-muted)] text-sm italic">No permissions defined.</div>
       )}
     </div>
   )

@@ -5,7 +5,7 @@ import type { LexUserType } from '@atproto/lexicon'
 import { useEffect, useState } from 'react'
 import { useDetailsRef } from '@/components/DetailsGroup'
 import ChevronIcon from '@/components/icons/ChevronIcon'
-import styles from './SchemaDefinition.module.css'
+import clsx from '@/util/clsx'
 
 import { ObjectTypeView } from './views/ObjectTypeView'
 import {
@@ -53,29 +53,35 @@ export function SchemaDefinition({
   }, [hash, name])
 
   return (
-    <details ref={detailsRef} className={styles.defDetails} open>
-      <summary className={styles.defHeader}>
-        <span className={styles.defName}>{name}</span>
-        <div className={styles.defHeaderRight}>
-          <span className={styles.defType}>{def.type.toUpperCase()}</span>
-          <ChevronIcon size={20} className={styles.chevron} />
+    <details ref={detailsRef} className="transition-colors duration-200" open>
+      <summary className="p-4 flex items-center justify-between w-full cursor-pointer list-none font-[inherit] transition-all duration-200 hover:bg-[var(--color-background-subtle)] [&::-webkit-details-marker]:hidden">
+        <span className="text-base font-medium text-[var(--color-text-primary)] transition-colors duration-200">{name}</span>
+        <div className="flex items-center gap-4">
+          <span className="text-[var(--color-text-tertiary)] font-medium uppercase tracking-wider select-none transition-colors duration-200">{def.type.toUpperCase()}</span>
+          <ChevronIcon size={20} className="text-[var(--color-text-tertiary)] transition-transform duration-200 -rotate-90 shrink-0 [[open]>&]:rotate-0" />
         </div>
       </summary>
-      <div className={styles.defContent}>
+      <div className="px-4">
         {def.description && (
-          <div className={styles.defDescriptionSection}>
-            <p className={styles.defDescription}>{def.description}</p>
+          <div className="mb-4">
+            <p className="m-0 text-sm text-[var(--color-text-secondary)]">{def.description}</p>
           </div>
         )}
-        <div className={styles.tabs}>
+        <div className="flex gap-1 border-b border-[var(--color-border)]">
           <button
-            className={`${styles.tab} ${activeTab === 'fields' ? styles.tabActive : ''}`}
+            className={clsx(
+              'py-2 mr-8 font-mono text-sm font-medium text-[var(--color-text-tertiary)] uppercase bg-transparent border-none cursor-pointer relative transition-colors duration-200 hover:text-[var(--color-text-secondary)]',
+              activeTab === 'fields' && "text-[var(--color-text-secondary)] after:content-[''] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[3px] after:bg-[var(--color-text-secondary)]",
+            )}
             onClick={() => setActiveTab('fields')}
           >
             {fieldsTabLabel}
           </button>
           <button
-            className={`${styles.tab} ${activeTab === 'json' ? styles.tabActive : ''}`}
+            className={clsx(
+              'py-2 mr-8 font-mono text-sm font-medium text-[var(--color-text-tertiary)] uppercase bg-transparent border-none cursor-pointer relative transition-colors duration-200 hover:text-[var(--color-text-secondary)]',
+              activeTab === 'json' && "text-[var(--color-text-secondary)] after:content-[''] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[3px] after:bg-[var(--color-text-secondary)]",
+            )}
             onClick={() => setActiveTab('json')}
           >
             JSON
@@ -94,7 +100,7 @@ export function SchemaDefinition({
 function JsonView({ highlightedJson }: { highlightedJson: string }) {
   return (
     <div
-      className={styles.schema}
+      className="schema-block mt-4 overflow-x-auto"
       dangerouslySetInnerHTML={{ __html: highlightedJson }}
     />
   )

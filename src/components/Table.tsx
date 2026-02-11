@@ -1,5 +1,3 @@
-import styles from '@/components/Table.module.css'
-
 import type {
   TableHTMLAttributes,
   HTMLAttributes,
@@ -16,11 +14,9 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
 export function Table(props: TableProps) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.table, className)
-
   return (
-    <div className={styles.wrapper}>
-      <table className={classes} {...restProps}>
+    <div className="w-full min-w-0 overflow-x-auto">
+      <table className={clsx('w-full border-separate border-spacing-0 text-sm', className)} {...restProps}>
         {children}
       </table>
     </div>
@@ -30,10 +26,8 @@ export function Table(props: TableProps) {
 export function TableHeader(props: HTMLAttributes<HTMLTableSectionElement>) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.header, className)
-
   return (
-    <thead className={classes} {...restProps}>
+    <thead className={clsx('bg-[var(--color-background-muted)]', className)} {...restProps}>
       {children}
     </thead>
   )
@@ -42,10 +36,8 @@ export function TableHeader(props: HTMLAttributes<HTMLTableSectionElement>) {
 export function TableBody(props: HTMLAttributes<HTMLTableSectionElement>) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.body, className)
-
   return (
-    <tbody className={classes} {...restProps}>
+    <tbody className={clsx('bg-[var(--color-background)] [&_tr:hover]:bg-[var(--color-background-subtle)] [&_tr:last-child_td]:border-b-0', className)} {...restProps}>
       {children}
     </tbody>
   )
@@ -54,10 +46,8 @@ export function TableBody(props: HTMLAttributes<HTMLTableSectionElement>) {
 export function TableRow(props: HTMLAttributes<HTMLTableRowElement>) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.row, className)
-
   return (
-    <tr className={classes} {...restProps}>
+    <tr className={clsx('transition-colors duration-200', className)} {...restProps}>
       {children}
     </tr>
   )
@@ -66,10 +56,8 @@ export function TableRow(props: HTMLAttributes<HTMLTableRowElement>) {
 export function TableHead(props: ThHTMLAttributes<HTMLTableCellElement>) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.head, className)
-
   return (
-    <th className={classes} {...restProps}>
+    <th className={clsx('px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] text-left first:rounded-l last:rounded-r last:text-right', className)} {...restProps}>
       {children}
     </th>
   )
@@ -78,10 +66,8 @@ export function TableHead(props: ThHTMLAttributes<HTMLTableCellElement>) {
 export function TableCell(props: TdHTMLAttributes<HTMLTableCellElement>) {
   const { className = '', children, ...restProps } = props
 
-  const classes = clsx(styles.cell, className)
-
   return (
-    <td className={classes} {...restProps}>
+    <td className={clsx('p-3 text-sm text-[var(--color-text-primary)] align-middle border-b border-[var(--color-border)] last:text-right', className)} {...restProps}>
       {children}
     </td>
   )

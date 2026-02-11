@@ -1,4 +1,3 @@
-import styles from './Spinner.module.css'
 import clsx from '@/util/clsx'
 
 interface SpinnerProps {
@@ -9,7 +8,7 @@ interface SpinnerProps {
 export default function Spinner({ size = 16, className }: SpinnerProps) {
   return (
     <span
-      className={clsx(styles.spinner, className)}
+      className={clsx('inline-block border-2 border-transparent border-t-current rounded-full animate-spin', className)}
       style={{ width: size, height: size }}
       aria-label="Loading"
     />

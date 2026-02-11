@@ -2,7 +2,6 @@ import type { LexUserType } from '@atproto/lexicon'
 import type { LexProperty } from '../utils/types'
 import { compactConstraints, constraint, join } from '../utils/constraints'
 import { getTypeString } from '../TypeDisplay'
-import styles from '../SchemaDefinition.module.css'
 
 interface ScalarProperty {
   name: string
@@ -86,28 +85,28 @@ export function ScalarTypeView({ def }: { def: LexUserType }) {
 
   if (properties.length === 0) {
     return (
-      <div className={styles.noFields}>
+      <div className="mt-4 p-4 text-[var(--color-text-muted)] text-sm italic">
         No additional type information available.
       </div>
     )
   }
 
   return (
-    <table className={styles.fieldTable}>
+    <table className="w-full mt-4 border-separate border-spacing-0 text-sm">
       <thead>
         <tr>
-          <th className={styles.fieldTableHead}>Property</th>
-          <th className={styles.fieldTableHead}>Value</th>
+          <th className="px-3 py-2 text-left text-xs font-medium text-[var(--color-text-secondary)] uppercase bg-[var(--color-background-subtle)] whitespace-nowrap first:rounded-l last:rounded-r">Property</th>
+          <th className="px-3 py-2 text-left text-xs font-medium text-[var(--color-text-secondary)] uppercase bg-[var(--color-background-subtle)] whitespace-nowrap first:rounded-l last:rounded-r">Value</th>
         </tr>
       </thead>
       <tbody>
         {properties.map((prop) => (
-          <tr key={prop.name} className={styles.fieldTableRow}>
-            <td className={styles.fieldTableCell}>
-              <span className={styles.fieldName}>{prop.name}</span>
+          <tr key={prop.name} className="last:[&_td]:border-b-0">
+            <td className="p-2 align-top border-b border-[var(--color-border)]/50 w-1/5 whitespace-nowrap">
+              <span className="text-sm">{prop.name}</span>
             </td>
-            <td className={styles.fieldTableCell}>
-              <span className={styles.fieldType}>{prop.value}</span>
+            <td className="p-2 align-top border-b border-[var(--color-border)]/50">
+              <span className="text-xs text-[var(--color-text-secondary)]">{prop.value}</span>
             </td>
           </tr>
         ))}

@@ -3,7 +3,6 @@ import Link from '@/components/Link'
 import CubeIcon from '@/components/icons/CubeIcon'
 import HashIcon from '@/components/icons/HashIcon'
 import NamespaceIcon from '@/components/icons/GridIcon'
-import styles from './NamespaceTree.module.css'
 
 export type NamespaceTreeProps = TreeData
 
@@ -81,7 +80,7 @@ function ConnectorPath({
   return (
     <path
       d={path}
-      className={active ? styles.connectorActive : styles.connector}
+      className={active ? 'tree-connector-active' : 'tree-connector'}
       style={
         active
           ? ({ '--path-length': pathLength } as React.CSSProperties)
@@ -110,10 +109,11 @@ function ItemLabel({ node, depth }: { node: TreeNode; depth: number }) {
   return (
     <Link
       href={href}
-      className={styles.itemLabel}
+      className="no-underline whitespace-nowrap overflow-hidden text-ellipsis block max-w-full data-[subject]:font-medium data-[subject]:text-[var(--color-primary)] [&>svg]:inline-block [&>svg]:align-middle [&>svg]:mr-1 hover:underline hover:text-[var(--color-text-hover)]"
       style={style}
       variant={variant}
       inert={node.isSubject}
+      {...(node.isSubject ? { 'data-subject': '' } : {})}
     >
       <ItemPrefix node={node} />
       {node.segment}
@@ -166,16 +166,16 @@ export function NamespaceTree({
   const svgWidth = (maxDepth + 2) * INDENT_WIDTH
 
   return (
-    <nav className={styles.root} aria-label="Namespace navigation">
-      <div className={styles.header}>
-        <Link href={`/${parent}`} variant="default" inert={isRootNamespace}>
+    <nav className="font-mono overflow-hidden" aria-label="Namespace navigation">
+      <div className="my-2 leading-none">
+        <Link href={`/${parent}`} variant="default" inert={isRootNamespace} className="font-medium">
           {isRootNamespace ? subjectPath : parent}
         </Link>
       </div>
 
-      <div className={styles.treeContainer}>
+      <div className="relative overflow-hidden">
         <svg
-          className={styles.connectors}
+          className="absolute top-0 left-0 pointer-events-none overflow-visible"
           width={svgWidth}
           height={svgHeight}
           aria-hidden="true"
@@ -188,11 +188,11 @@ export function NamespaceTree({
             ))}
         </svg>
 
-        <ul className={styles.tree}>
+        <ul className="list-none p-0 m-0 relative text-sm overflow-hidden">
           {items.map(({ node, itemX, depth }) => (
             <li
               key={node.fullPath}
-              className={styles.item}
+              className="leading-none h-7 flex items-center min-w-0"
               style={{ paddingLeft: itemX }}
             >
               <ItemLabel node={node} depth={depth} />

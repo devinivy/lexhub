@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { LexProperty } from './utils/types'
-import styles from './SchemaDefinition.module.css'
 
 /**
  * Converts a lexicon ref to a URL path.
@@ -29,7 +28,7 @@ export function TypeDisplay({ prop }: { prop: LexProperty }) {
       return (
         <>
           ref(
-          <Link href={refToHref(prop.ref)} className={styles.fieldRefLink}>
+          <Link href={refToHref(prop.ref)} className="text-[var(--color-primary)] no-underline hover:underline">
             {prop.ref}
           </Link>
           )

@@ -1,5 +1,3 @@
-import styles from './NamespaceTabs.module.css'
-
 import { Card, CardBody } from '@/components/Card'
 import Link from '@/components/Link'
 import {
@@ -31,9 +29,9 @@ export default function NamespaceTabs(props: NamespaceTabsProps) {
   ]
 
   return (
-    <Card height="full" className={clsx(styles.card, className)}>
+    <Card height="full" className={clsx('min-w-fit md:min-w-96', className)}>
       <CardBody>
-        <h4 className={styles.sectionTitle}>Featured &amp; Recently Updated</h4>
+        <h4 className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-tertiary)] mb-3">Featured &amp; Recently Updated</h4>
         <Table>
           <TableHeader>
             <TableRow>

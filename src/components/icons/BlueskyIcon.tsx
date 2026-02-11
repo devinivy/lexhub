@@ -1,5 +1,4 @@
 import type { SVGProps } from 'react'
-import iconStyles from './Icon.module.css'
 import clsx from '@/util/clsx'
 
 export interface IconProps extends SVGProps<SVGSVGElement> {
@@ -10,7 +9,7 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
 export default function BlueskyIcon(props: IconProps) {
   const { size = 24, className = '', ...restProps } = props
 
-  const classes = clsx(iconStyles.animate, className)
+  const classes = clsx('transition-all duration-200 hover:scale-110', className)
 
   return (
     <svg

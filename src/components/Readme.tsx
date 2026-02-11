@@ -1,5 +1,4 @@
 import clsx from '@/util/clsx'
-import styles from '@/components/Readme.module.css'
 import { ReadmeBody } from '@/components/ReadmeBody'
 
 import { readFile } from 'fs/promises'
@@ -29,8 +28,8 @@ export async function Readme({
   const html = await markdownToHtml(markdown)
 
   return (
-    <section className={clsx(styles.section, className)}>
-      <h2 className={styles.title}>README</h2>
+    <section className={className}>
+      <h2 className="text-lg font-bold mb-4 text-[var(--color-text-primary)]">README</h2>
       <ReadmeBody type={type} html={html} />
     </section>
   )

@@ -1,7 +1,6 @@
 import type { LexObject, LexRecord } from '@atproto/lexicon'
 import { FieldTable } from '../FieldTable'
 import { extractObjectFields } from '../utils/fields'
-import styles from '../SchemaDefinition.module.css'
 
 type ObjectDef = LexObject | LexRecord
 
@@ -17,7 +16,7 @@ export function ObjectTypeView({ def }: { def: ObjectDef }) {
 
   if (fields.length === 0) {
     return (
-      <div className={styles.noFields}>
+      <div className="mt-4 p-4 text-[var(--color-text-muted)] text-sm italic">
         No data fields available for this type.
       </div>
     )

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import styles from '@/components/Readme.module.css'
 
 export interface ReadmeBodyProps {
   type: 'namespace' | 'lexicon'
@@ -14,9 +13,9 @@ export function ReadmeBody({ type, html }: ReadmeBodyProps) {
 
   if (!isTruncatable || isExpanded) {
     return (
-      <div className={styles.wrapper}>
+      <div className="relative">
         <article
-          className={styles.content}
+          className="readme-content"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
@@ -24,15 +23,15 @@ export function ReadmeBody({ type, html }: ReadmeBodyProps) {
   }
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.truncated}>
+    <div className="relative">
+      <div className="line-clamp-4">
         <article
-          className={styles.content}
+          className="readme-content"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
       <button
-        className={styles.seeMore}
+        className="block w-full mt-2 p-0 bg-transparent border-none text-[var(--color-primary)] text-sm font-[inherit] font-medium text-center underline cursor-pointer hover:brightness-90"
         onClick={() => setIsExpanded(true)}
         type="button"
       >
