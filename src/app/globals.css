@@ -7,6 +7,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 :root {
   /* Color Variables */
   --color-primary: #3758f9;
