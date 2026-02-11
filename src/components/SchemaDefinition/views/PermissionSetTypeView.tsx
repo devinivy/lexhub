@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { LexPermission, LexPermissionSet } from '@atproto/lexicon'
 import styles from '../SchemaDefinition.module.css'
 
@@ -71,9 +72,9 @@ export function PermissionSetTypeView({ def }: { def: LexPermissionSet }) {
                 <ul className={styles.permissionList}>
                   {collections.map((col, j) => (
                     <li key={`${i}-${j}`} className={styles.permissionItem}>
-                      <a href={`/${col}`} className={styles.fieldRefLink}>
+                      <Link href={`/${col}`} className={styles.fieldRefLink}>
                         {col}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -94,9 +95,9 @@ export function PermissionSetTypeView({ def }: { def: LexPermissionSet }) {
                 <ul className={styles.permissionList}>
                   {methods.map((method, j) => (
                     <li key={`${i}-${j}`} className={styles.permissionItem}>
-                      <a href={`/${method}`} className={styles.fieldRefLink}>
+                      <Link href={`/${method}`} className={styles.fieldRefLink}>
                         {method}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

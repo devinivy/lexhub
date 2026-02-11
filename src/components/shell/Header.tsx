@@ -9,6 +9,7 @@ import {
 } from '@/components/shell/MobileNavigation'
 import { useMobileNavigationStore } from '@/components/shell/MobileNavigation'
 import { ThemeToggle } from '@/components/shell/ThemeToggle'
+import LanguageChanger from '@/components/shell/LanguageChanger'
 import { BlueskyIcon } from './icons/BlueskyIcon'
 import { GithubIcon } from './icons/GithubIcon'
 
@@ -98,6 +99,7 @@ export function Header({
             <TopLevelNavItem href="https://github.com/bluesky-social/atproto">
               <GithubIcon className="h-6 w-6 fill-slate-900 dark:fill-slate-50" />
             </TopLevelNavItem>
+            <LanguageChanger />
           </ul>
         </nav>
         <div className="hidden md:block md:h-5 md:w-px md:bg-zinc-900/10 md:dark:bg-white/15" />

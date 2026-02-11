@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { LexProperty } from './utils/types'
 import styles from './SchemaDefinition.module.css'
 
@@ -28,9 +29,9 @@ export function TypeDisplay({ prop }: { prop: LexProperty }) {
       return (
         <>
           ref(
-          <a href={refToHref(prop.ref)} className={styles.fieldRefLink}>
+          <Link href={refToHref(prop.ref)} className={styles.fieldRefLink}>
             {prop.ref}
-          </a>
+          </Link>
           )
         </>
       )
